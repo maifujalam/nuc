@@ -1,7 +1,5 @@
 ---
 # tasks file for configure_crictl
-- name: Configure crictl
-  include_tasks: conigure_crictl.yaml
 
 - name: Configure Network
   include_tasks: configure_network.yaml
