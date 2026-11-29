@@ -41,6 +41,7 @@ $APT install \
   socat \
   conntrack \
   ebtables \
+  dnsutils \
   ethtool
 
 # ---------------------------------------------------------------- kernel modules + sysctl
