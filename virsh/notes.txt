@@ -4,7 +4,9 @@ FOrce Destroy A VM:
 virsh destroy sample_default   # if it’s running
 virsh undefine sample_default  # remove definition
 
-
+virsh console master_master
+virsh console worker-1_worker-1
+virsh console worker-2_worker-2
 virsh console worker-3_worker-3
 
 Ditach sidk from vm: sudo virsh detach-disk master_master vdb --config

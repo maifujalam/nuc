@@ -1,16 +1,17 @@
-IMAGE       = "generic/ubuntu2204"
-BOX_VERSION = "4.3.12"
+IMAGE       = "nuc-vm"
+BOX_VERSION = "0"
 NAME        = "worker-1"
 CPU         = 4
 MEMORY      = 8192
 IP_WORKER   = "192.168.100.11"
 ADDITIONAL_DISK_COUNT_WORKER = 1
-ADDITIONAL_DISK_SIZE = "15G"
+ADDITIONAL_DISK_SIZE = "30G"
 
 Vagrant.configure("2") do |config|
   config.vagrant.plugins = ['vagrant-timezone']
   config.timezone.value = :host
   config.vm.box_check_update = false
+  config.vm.synced_folder ".", "/vagrant", disabled: true
 
   config.vm.define NAME do |vm|
     vm.vm.hostname = NAME
@@ -74,7 +75,7 @@ network:
         - to: 10.8.0.0/24
           via: 192.168.100.1
 EOF
-      sudo resolvectl dnssec eth0 no
+      sudo chmod 600 /etc/netplan/*.yaml
       sudo netplan apply
     SHELL
   end
