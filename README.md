@@ -37,7 +37,7 @@ Preconfigure:
    - Cert-manager [ Skip the service monitor,later we will do it]
    - Istio
    - Istio-ingress
-   - ArgoCD (Srvice file)
+   - ArgoCD (Srvice file install with kubectl)
    - RookCeph
    - VM
    - 

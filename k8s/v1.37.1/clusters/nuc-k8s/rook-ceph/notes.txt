@@ -33,10 +33,8 @@ kubectl -n rook-ceph patch cephcluster rook-ceph --type merge \
 kubectl -n rook-ceph delete cephcluster rook-ceph --force --grace-period=0
 helm uninstall --namespace rook-ceph rook-ceph-cluster
 
-
 k edit clientprofiles.csi.ceph.io -n rook-ceph rook-ceph
 k delete clientprofiles.csi.ceph.io -n rook-ceph rook-ceph --force --grace-period=0
-
 k delete ns rook-ceph --force --grace-period=0
 
 
