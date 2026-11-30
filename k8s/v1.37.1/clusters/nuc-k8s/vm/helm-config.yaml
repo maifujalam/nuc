@@ -686,6 +686,9 @@ vmalert:
     evaluationInterval: 20s
     extraArgs:
       http.pathPrefix: "/"
+    securityContext:
+      appArmorProfile:
+        type: Unconfined
 
     # External labels to add to all generated recording rules and alerts
     externalLabels: {}
@@ -770,6 +773,9 @@ vmagent:
       # cluster: cluster-name
     extraArgs:
       promscrape.streamParse: "true"
+    securityContext:
+      appArmorProfile:
+        type: Unconfined
   # -- (object) VMAgent ingress configuration
   ingress:
     enabled: false
