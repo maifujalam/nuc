@@ -42,13 +42,13 @@ spec:
         spec:
           securityContext:
             fsGroupChangePolicy: OnRootMismatch
+            fsGroup: 472
           containers:
             - name: grafana
               securityContext:
                 readOnlyRootFilesystem: false
                 runAsUser: 472
                 runAsGroup: 472
-                fsGroup: 472
                 runAsNonRoot: true
               env:
   #                - name: GF_SECURITY_ADMIN_USER
