@@ -13,3 +13,7 @@ Permently disable DNSSEC on NUC VM:
 DNSSEC=no
 EOF
 3. sudo systemctl restart systemd-resolved
+
+
+Show Server cert:
+openssl s_client -connect k8s.maifuj-pvt.com:6443 -showcerts | openssl x509 -text -noout

@@ -50,3 +50,9 @@ Address:	10.8.0.1#53
 Name:	worker-2.maifuj-pvt.com
 Address: 192.168.100.12
 
+
+Fox the DNS issue:
+1. sudo pihole-FTL --config dns.upstreams '["172.31.0.2"]'
+2. sudo pihole-FTL --config misc.dnsmasq_lines '["server=/maifuj-pvt.com/10.8.0.1"]'
+3. sudo mv /etc/resolv.conf /etc/resolv.conf.bak
+4. printf 'nameserver 127.0.0.1\nsearch ap-south-1.compute.internal\n' | sudo tee /etc/resolv.conf
