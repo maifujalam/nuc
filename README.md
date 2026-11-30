@@ -40,7 +40,7 @@ Preconfigure:
    - ArgoCD (Srvice file install with kubectl)
    - RookCeph
    - VM
-   - 
+   - Grafana
   
 Get the route details:
 ip route get 10.8.0.1

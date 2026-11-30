@@ -40,6 +40,8 @@ spec:
 #              vault.security.banzaicloud.io/vault-path: kubernetes-insecure
 #              vault.security.banzaicloud.io/vault-skip-verify: "true"
         spec:
+          securityContext:
+            fsGroupChangePolicy: OnRootMismatch
           containers:
             - name: grafana
               securityContext:

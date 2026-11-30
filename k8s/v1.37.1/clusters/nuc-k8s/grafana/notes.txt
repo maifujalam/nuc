@@ -1,0 +1,3 @@
+Install grafana-operator using helm chart.
+
+helm -n grafana install grafana-operator grafana/grafana-operator --create-namespace  -f helm-config.yaml --version 5.26.0
