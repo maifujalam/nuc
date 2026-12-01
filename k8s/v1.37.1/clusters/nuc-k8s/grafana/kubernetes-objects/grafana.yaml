@@ -34,6 +34,8 @@ spec:
         type: Recreate
       template:
         metadata:
+          labels:
+            dashboards: grafana
           annotations:
 #              vault.security.banzaicloud.io/vault-addr: https://vault-dev.vault.svc.cluster.local:8200
 #              vault.security.banzaicloud.io/vault-role: vault-init-readonly
