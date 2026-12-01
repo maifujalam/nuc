@@ -6,6 +6,6 @@ metadata:
 spec:
   instanceSelector:
     matchLabels:
-      dashboards: "grafana"
+      dashboards: grafana
   title: sre
   resyncPeriod: 5m
