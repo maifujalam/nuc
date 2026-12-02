@@ -39,6 +39,7 @@ Preconfigure:
    - Istio-ingress
    - ArgoCD (Srvice file install with kubectl)
    - RookCeph
+   - Hashicorp vault
    - VM
    - Grafana
   
