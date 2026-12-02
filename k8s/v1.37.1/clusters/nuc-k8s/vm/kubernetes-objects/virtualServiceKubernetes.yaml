@@ -28,7 +28,7 @@ spec:
   http:
     - route:
         - destination:
-            host: vmalert-vm-dev-victoria-metrics-k8s-stack.vm.svc.cluster.local
+            host: vmalert-vm-nuc-k8s-victoria-metrics-k8s-stack.vm.svc.cluster.local
             port:
               number: 8080
 ---
@@ -45,7 +45,7 @@ spec:
   http:
     - route:
         - destination:
-            host: vmalertmanager-vm-dev-victoria-metrics-k8s-stack.vm.svc.cluster.local
+            host: vmalertmanager-vm-nuc-k8s-victoria-metrics-k8s-stack.vm.svc.cluster.local
             port:
               number: 9093
 ---
@@ -62,6 +62,6 @@ spec:
   http:
     - route:
         - destination:
-            host: vmsingle-vm-dev-victoria-metrics-k8s-stack.vm.svc.cluster.local
+            host: vmsingle-vm-nuc-k8s-victoria-metrics-k8s-stack.vm.svc.cluster.local
             port:
               number: 8428
