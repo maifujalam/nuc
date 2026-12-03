@@ -1,0 +1,5 @@
+1. Create K8s secret contain CA Cert and key.Run this command on master node.
+sudo kubectl -n cert-manager delete secret kubernetes-ca --ignore-not-found --kubeconfig /home/vagrant/.kube/config
+sudo kubectl -n cert-manager create secret generic kubernetes-ca --from-file=tls.crt=/etc/kubernetes/pki/ca.crt --from-file=tls.key=/etc/kubernetes/pki/ca.key --kubeconfig /home/vagrant/.kube/config
+2. Create CA Isuuser using secret created above.
+k apply -f kubernetes-ca.yaml [ on nuc/k8s/v1.37.1/clusters/nuc-k8s/cert-manager/kubernetes-objects ]
