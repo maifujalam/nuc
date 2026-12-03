@@ -7,7 +7,7 @@ terraform {
   }
   required_version = ">= 1.6.1"
   backend "s3" {
-    bucket = "terraform-s3-maifuj"
+    bucket = "terraform-backend-alam"
     key    = "terraform-state/k8s_aws/terraform/kms/vault"   # Hare our state files get stored for this object.
     region = "ap-south-1"
   }
