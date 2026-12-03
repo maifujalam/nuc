@@ -1032,7 +1032,7 @@ server:
         }
         seal "awskms" {
           region="ap-south-1"
-          kms_key_id="mrk-2f2135dfda5644e2af9d053bcc201c87"
+          kms_key_id="mrk-42b688c6548c44abab13b147c2193a83"
         }
         storage "raft" {
           path = "/vault/data"
@@ -1064,7 +1064,7 @@ server:
       }
       seal "awskms" {
           region="ap-south-1"
-          kms_key_id="mrk-2f2135dfda5644e2af9d053bcc201c87"
+          kms_key_id="mrk-42b688c6548c44abab13b147c2193a83"
       }
       service_registration "kubernetes" {}
 

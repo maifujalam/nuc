@@ -1,5 +1,5 @@
 Pre-requities:-
-1. Create AWS KMS key for vault auto unseal: mrk-xxxxxxxxxxxxxxxx
+1. Create AWS KMS key for vault auto unseal: mrk-42b688c6548c44abab13b147c2193a83
 2. Create AWS IAM user with permission to access KMS key and read/write S3 and read/write Route53.
  route-53-user:
     - AWS_ACCESS_KEY_ID=xxxxxxxxxxxxxxxxxxxx
