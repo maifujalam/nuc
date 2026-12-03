@@ -1,0 +1,38 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: vault-k8s-cert
+  namespace: vault
+spec:
+  secretName: vault-k8s-cert-tls
+
+  duration: 2h
+  renewBefore: 1h
+
+  commonName: vault-nuc-k8s.vault.svc
+
+  dnsNames:
+    - vault-nuc-k8s
+    - vault-nuc-k8s.vault
+    - vault-nuc-k8s.vault.svc
+    - vault-nuc-k8s.vault.svc.cluster.local
+    - vault-nuc-k8s-active
+    - vault-nuc-k8s-active.vault
+    - vault-nuc-k8s-active.vault.svc
+    - vault-nuc-k8s-active.vault.svc.cluster.local
+
+  privateKey:
+    algorithm: RSA
+    size: 2048
+    rotationPolicy: Always
+
+  usages:
+    - digital signature
+    - key encipherment
+    - server auth
+    - client auth
+
+  issuerRef:
+    name: kubernetes-cert-issuer
+    kind: ClusterIssuer
+    group: cert-manager.io

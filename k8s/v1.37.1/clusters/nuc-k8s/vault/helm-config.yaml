@@ -673,7 +673,7 @@ server:
   # an array of objects, examples are shown below.
   extraVolumes:
    - type: secret # (or "configMap")
-     name: vault-certificate-secret
+     name: vault-k8s-cert-tls
      path:  /vault/userconfig/vault-tls
 
   # volumes is a list of volumes made available to all containers. These are rendered
@@ -937,8 +937,8 @@ server:
         telemetry {
           unauthenticated_metrics_access = "true"
         }
-        tls_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
-        tls_key_file  = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
+        tls_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.crt"
+        tls_key_file  = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.key"
         # tls_client_ca_file = "/vault/userconfig/service-ca-bundle/service-ca.crt"
       }
       storage "file" {
@@ -1020,8 +1020,8 @@ server:
 
         listener "tcp" {
           tls_disable = 0
-          tls_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
-          tls_key_file  = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
+          tls_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.crt"
+          tls_key_file  = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.key"
           # tls_client_ca_file = "/vault/userconfig/service-ca-bundle/service-ca.crt"
           address = "[::]:8200"
           cluster_address = "[::]:8201"
