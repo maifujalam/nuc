@@ -1,0 +1,31 @@
+Pre-requities:-
+1. Create AWS KMS key for vault auto unseal: mrk-xxxxxxxxxxxxxxxx
+2. Create AWS IAM user with permission to access KMS key and read/write S3 and read/write Route53.
+ route-53-user:
+    - AWS_ACCESS_KEY_ID=xxxxxxxxxxxxxxxxxxxx
+    - AWS_SECRET_ACCESS_KEY=xxxxxxxxxxxxxxxx
+ Ivault-policy.json:
+   {
+    "Statement": [
+        {
+            "Action": "kms:DescribeKey",
+            "Effect": "Allow",
+            "Resource": "*"
+        },
+        {
+            "Action": "kms:Encrypt",
+            "Effect": "Allow",
+            "Resource": "*"
+        },
+        {
+            "Action": "kms:Decrypt",
+            "Effect": "Allow",
+            "Resource": "*"
+        }
+    ],
+    "Version": "2012-10-17"
+}
+
+3. Create secret in vault namespace for AWS IAM user credentials:-
+   kubectl -n vault create secret generic vault --from-literal=AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID} \
+   --from-literal=AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
