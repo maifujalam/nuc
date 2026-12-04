@@ -15,6 +15,6 @@ spec:
             - vault.maifuj.com
       route:
         - destination:
-            host: vault-dev-active.vault.svc.cluster.local
+            host: vault-nuc-k8s-active.vault.svc.cluster.local
             port:
               number: 8200

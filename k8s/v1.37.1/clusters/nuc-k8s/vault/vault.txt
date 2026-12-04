@@ -29,3 +29,8 @@ Pre-requities:-
 3. Create secret in vault namespace for AWS IAM user credentials:-
    kubectl -n vault create secret generic vault --from-literal=AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID} \
    --from-literal=AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+
+4. To unseal vault follow below steps:
+  a. exec in pod.
+  b. export VAULT_ADDR="https://vault-nuc-k8s-active.vault.svc.cluster.local"
+  c. vault login

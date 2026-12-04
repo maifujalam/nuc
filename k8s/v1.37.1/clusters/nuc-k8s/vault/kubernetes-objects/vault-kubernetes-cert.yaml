@@ -9,7 +9,7 @@ spec:
   duration: 2h
   renewBefore: 1h
 
-  commonName: vault-nuc-k8s.vault.svc
+  commonName: vault-nuc-k8s.vault.svc.cluster.local
 
   dnsNames:
     - vault-nuc-k8s
@@ -20,7 +20,8 @@ spec:
     - vault-nuc-k8s-active.vault
     - vault-nuc-k8s-active.vault.svc
     - vault-nuc-k8s-active.vault.svc.cluster.local
-
+  ipAddresses:
+    - 127.0.0.1
   privateKey:
     algorithm: RSA
     size: 2048

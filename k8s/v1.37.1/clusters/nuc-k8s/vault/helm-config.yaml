@@ -1466,7 +1466,7 @@ serverTelemetry:
     #   - Standalone mode: vault-internal: "true"
     #
     # To scrape metrics from all Vault pods including standbys (Enterprise only):
-    # 1. Enable unauthenticated_metrics_access in your Vault listener telemetry config
+    # 1. Enable unauthenticate d_metrics_access in your Vault listener telemetry config
     # 2. Set matchLabels to target the vault-internal headless service
     # See: https://developer.hashicorp.com/vault/docs/configuration/telemetry#prometheus
     #
