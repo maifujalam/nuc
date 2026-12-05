@@ -5,11 +5,11 @@ metadata:
   namespace: istio-ingress
 spec:
   selector:
-    istio: ingress--nuc-k8s
+    istio: ingress-nuc-k8s
   servers:
     - port:
         number: 443
-        name: vvault-tls-passthrough
+        name: vault-tls-passthrough
         protocol: TLS
       hosts:
         - vault.maifuj.com
