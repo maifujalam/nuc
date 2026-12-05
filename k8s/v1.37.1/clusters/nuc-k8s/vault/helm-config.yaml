@@ -650,7 +650,7 @@ server:
   # extraEnvironmentVars is a list of extra environment variables to set with the stateful set. These could be
   # used to include variables required for auto-unseal.
   extraEnvironmentVars:
-      VAULT_CACERT: /vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt
+    # VAULT_CACERT: /vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt
     # GOOGLE_REGION: global
     # GOOGLE_PROJECT: myproject
     # GOOGLE_APPLICATION_CREDENTIALS: /vault/userconfig/myproject/myproject-creds.json
@@ -674,7 +674,7 @@ server:
   # an array of objects, examples are shown below.
   extraVolumes:
    - type: secret # (or "configMap")
-     name: vault-k8s-cert-tls
+     name: vault-certificate-secret
      path:  /vault/userconfig/vault-tls
 
   # volumes is a list of volumes made available to all containers. These are rendered
@@ -938,9 +938,9 @@ server:
         telemetry {
           unauthenticated_metrics_access = "true"
         }
-        tls_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.crt"
-        tls_key_file  = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.key"
-        tls_client_ca_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt"
+        tls_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.crt"
+        tls_key_file  = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.key"
+        # tls_client_ca_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/ca.crt"
       }
       storage "file" {
         path = "/vault/data"
@@ -1021,9 +1021,9 @@ server:
 
         listener "tcp" {
           tls_disable = 0
-          tls_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.crt"
-          tls_key_file  = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.key"
-          tls_client_ca_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt"
+          tls_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.crt"
+          tls_key_file  = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.key"
+          # tls_client_ca_file = "/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt"
           address = "[::]:8200"
           cluster_address = "[::]:8201"
           # Enable unauthenticated metrics access (necessary for Prometheus Operator)
@@ -1041,16 +1041,16 @@ server:
           # autopilot_redundancy_zone = "VAULT_REDUNDANCY_ZONE"
           retry_join {
             leader_api_addr = "https://vault-nuc-k8s-0.vault-nuc-k8s-internal:8200"
-            leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt"
-            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.crt"
-            leader_client_key_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.key"
+            # leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt"
+            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.crt"
+            leader_client_key_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.key"
           }
 
           retry_join {
             leader_api_addr = "https://vault-nuc-k8s-1.vault-nuc-k8s-internal:8200"
-            leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt"
-            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.crt"
-            leader_client_key_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.key"
+            # leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt"
+            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.crt"
+            leader_client_key_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.key"
           }
         }
 
