@@ -938,9 +938,9 @@ server:
         telemetry {
           unauthenticated_metrics_access = "true"
         }
-        tls_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.crt"
-        tls_key_file  = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.key"
-        # tls_client_ca_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/ca.crt"
+        tls_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
+        tls_key_file  = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
+        # tls_client_ca_file = "/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt"
       }
       storage "file" {
         path = "/vault/data"
@@ -1021,8 +1021,8 @@ server:
 
         listener "tcp" {
           tls_disable = 0
-          tls_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.crt"
-          tls_key_file  = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.key"
+          tls_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
+          tls_key_file  = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
           # tls_client_ca_file = "/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt"
           address = "[::]:8200"
           cluster_address = "[::]:8201"
