@@ -53,6 +53,7 @@ spec:
           - CreateNamespace=true
           - ApplyOutOfSyncOnly=true
       ignoreDifferences:
-        - kind: "MutatingWebhookConfiguration"
-          jsonPointers:
-            - /webhooks/0/clientConfig/caBundle
+      - group: admissionregistration.k8s.io
+        kind: MutatingWebhookConfiguration
+        jsonPointers:
+        - /webhooks/0/clientConfig/caBundle
