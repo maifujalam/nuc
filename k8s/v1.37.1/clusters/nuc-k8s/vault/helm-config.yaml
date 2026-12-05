@@ -939,7 +939,7 @@ server:
         }
         tls_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.crt"
         tls_key_file  = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.key"
-        # tls_client_ca_file = "/vault/userconfig/service-ca-bundle/service-ca.crt"
+        tls_client_ca_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt"
       }
       storage "file" {
         path = "/vault/data"
@@ -1022,7 +1022,7 @@ server:
           tls_disable = 0
           tls_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.crt"
           tls_key_file  = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.key"
-          # tls_client_ca_file = "/vault/userconfig/service-ca-bundle/service-ca.crt"
+          tls_client_ca_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt"
           address = "[::]:8200"
           cluster_address = "[::]:8201"
           # Enable unauthenticated metrics access (necessary for Prometheus Operator)

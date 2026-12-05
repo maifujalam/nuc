@@ -1,6 +1,10 @@
 Pre-requities:-
-1. Create AWS KMS key for vault auto unseal: mrk-42b688c6548c44abab13b147c2193a83
-2. Create AWS IAM user with permission to access KMS key and read/write S3 and read/write Route53.
+1. Verfiy the vault cert and vault-root-ca.
+   a. k -n vault get secret vault-k8s-cert-tls -o jsonpath='{.data.tls\.crt}' | base64 -d > vault.crt
+   b. k -n cert-manager get secret pvt-root-ca-secret -o jsonpath='{.data.tls\.crt}' | base64 -d > root-ca.crt
+   c. openssl verify -CAfile root-ca.crt vault.crt [ should output vault.crt: OK]
+2. Create AWS KMS key for vault auto unseal: mrk-42b688c6548c44abab13b147c2193a83
+3. Create AWS IAM user with permission to access KMS key and read/write S3 and read/write Route53.
  route-53-user:
     - AWS_ACCESS_KEY_ID=xxxxxxxxxxxxxxxxxxxx
     - AWS_SECRET_ACCESS_KEY=xxxxxxxxxxxxxxxx
@@ -26,11 +30,21 @@ Pre-requities:-
     "Version": "2012-10-17"
 }
 
-3. Create secret in vault namespace for AWS IAM user credentials:-
+4. Create secret in vault namespace for AWS IAM user credentials:-
    kubectl -n vault create secret generic vault --from-literal=AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID} \
    --from-literal=AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
 
-4. To unseal vault follow below steps:
+5. To unseal vault follow below steps:
   a. exec in pod.
-  b. export VAULT_ADDR="https://vault-nuc-k8s-active.vault.svc.cluster.local"
-  c. vault login
+  b. export VAULT_ADDR="https://vault-nuc-k8s-active.vault.svc.cluster.local:8200"
+    [ do not use above variable export,as vault run in localhost]
+     export VAULT_SKIP_VERIFY=true
+
+  c. vault status
+  d. cd /tmp
+  e. vault operator init -format=json > cluster-keys.json
+6. Join the vault-dev-1: kubectl -n vault exec -it vault-dev-1 -- vault operator raft join https://vault-nuc-k8s-0.vault-nuc-k8s-internal:8200
+7. Join the vault-dev-2: kubectl -n vault exec -it vault-dev-2 -- vault operator raft join https://vault-nuc-k8s-0.vault-nuc-k8s-internal:8200
+- No meed to manually unseal.Its automatic.
+
+

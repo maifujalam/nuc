@@ -1,4 +1,12 @@
 apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: vault-ca-issuer
+spec:
+  ca:
+    secretName: pvt-root-ca-secret
+---
+apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: vault-k8s-cert
@@ -6,8 +14,8 @@ metadata:
 spec:
   secretName: vault-k8s-cert-tls
 
-  duration: 2h
-  renewBefore: 1h
+  duration: 2160h # 90d
+  renewBefore: 168h # 7d
 
   commonName: vault-nuc-k8s.vault.svc.cluster.local
 
@@ -34,6 +42,6 @@ spec:
     - client auth
 
   issuerRef:
-    name: kubernetes-cert-issuer
+    name: vault-ca-issuer
     kind: ClusterIssuer
     group: cert-manager.io
