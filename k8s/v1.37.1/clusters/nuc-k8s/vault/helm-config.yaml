@@ -1038,6 +1038,19 @@ server:
           path = "/vault/data"
           # Uncomment for Vault Enterprise redundancy zones (requires server.ha.raft.redundancyZones.enabled = true)
           # autopilot_redundancy_zone = "VAULT_REDUNDANCY_ZONE"
+          retry_join {
+            leader_api_addr = "https://vault-nuc-k8s-0.vault-nuc-k8s-internal:8200"
+            leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt"
+            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.crt"
+            leader_client_key_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.key"
+          }
+
+          retry_join {
+            leader_api_addr = "https://vault-nuc-k8s-1.vault-nuc-k8s-internal:8200"
+            leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt"
+            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.crt"
+            leader_client_key_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/tls.key"
+          }
         }
 
         service_registration "kubernetes" {}

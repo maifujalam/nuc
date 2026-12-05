@@ -28,8 +28,10 @@ spec:
     - vault-nuc-k8s-active.vault
     - vault-nuc-k8s-active.vault.svc
     - vault-nuc-k8s-active.vault.svc.cluster.local
+    - '*.vault-nuc-k8s-internal'
   ipAddresses:
     - 127.0.0.1
+    - 10.0.2.6
   privateKey:
     algorithm: RSA
     size: 2048
