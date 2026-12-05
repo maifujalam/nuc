@@ -27,7 +27,7 @@ spec:
     spec:
       project: dev-project
       sources:
-        - repoURL: https://ghcr.io/bank-vaults/helm-charts/vault-secrets-webhook   # oci://harbor.maifuj.com/dev-apps/{{.chart_name}}
+        - repoURL: https://ghcr.io/bank-vaults/helm-charts  # oci://harbor.maifuj.com/dev-apps/{{.chart_name}}
           targetRevision: '{{.chart_version}}'
           chart: '{{.chart_name}}'
           helm:

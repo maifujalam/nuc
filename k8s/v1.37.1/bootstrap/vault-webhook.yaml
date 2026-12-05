@@ -7,6 +7,6 @@ metadata:
     argocd.argoproj.io/secret-type: repository
 stringData:
   name: vault-webhook-repository
-  url: ghcr.io/bank-vaults/helm-charts/vault-secrets-webhook
+  url: ghcr.io/bank-vaults/helm-charts/
   type: helm
   enableOCI: "true"
