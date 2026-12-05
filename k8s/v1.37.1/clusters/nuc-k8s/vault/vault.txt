@@ -43,8 +43,8 @@ Pre-requities:-
   c. vault status
   d. cd /tmp
   e. vault operator init -format=json > cluster-keys.json
-6. Join the vault-dev-1: kubectl -n vault exec -it vault-dev-1 -- vault operator raft join https://vault-nuc-k8s-0.vault-nuc-k8s-internal:8200
-7. Join the vault-dev-2: kubectl -n vault exec -it vault-dev-2 -- vault operator raft join https://vault-nuc-k8s-0.vault-nuc-k8s-internal:8200
+6. Join the vault-dev-1[ optional,as it auto-joins]: kubectl -n vault exec -it vault-dev-1 -- vault operator raft join https://vault-nuc-k8s-0.vault-nuc-k8s-internal:8200
+7. Join the vault-dev-2[ optional,as it auto-joins]: kubectl -n vault exec -it vault-dev-2 -- vault operator raft join https://vault-nuc-k8s-0.vault-nuc-k8s-internal:8200
 - No meed to manually unseal.Its automatic.
 
 

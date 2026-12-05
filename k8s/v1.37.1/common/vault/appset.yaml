@@ -52,3 +52,7 @@ spec:
         syncOptions:
           - CreateNamespace=true
           - ApplyOutOfSyncOnly=true
+      ignoreDifferences:
+        - kind: "MutatingWebhookConfiguration"
+          jsonPointers:
+            - /webhooks/0/clientConfig/caBundle
