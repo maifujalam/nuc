@@ -1,4 +1,6 @@
 The Vault Secrets Operator (VSO) relies on VaultAuth resources to authenticate with Vault.
+https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso
+VSO will create secret by fetching data from vault so that pod can use it.
 
 Install helm chart for vault-secret-operator
 
