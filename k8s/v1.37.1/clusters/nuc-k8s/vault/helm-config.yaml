@@ -1042,15 +1042,15 @@ server:
           retry_join {
             leader_api_addr = "https://vault-nuc-k8s-0.vault-nuc-k8s-internal:8200"
             # leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt"
-            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.crt"
-            leader_client_key_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.key"
+            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
+            leader_client_key_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
           }
 
           retry_join {
             leader_api_addr = "https://vault-nuc-k8s-1.vault-nuc-k8s-internal:8200"
             # leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt"
-            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.crt"
-            leader_client_key_file = "/vault/userconfig/vault-tls/vault-certificate-secret-tls/tls.key"
+            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
+            leader_client_key_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
           }
         }
 
