@@ -1,49 +1,49 @@
-apiVersion: cert-manager.io/v1
-kind: ClusterIssuer
-metadata:
-  name: vault-ca-issuer
-spec:
-  ca:
-    secretName: pvt-root-ca-secret
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: vault-k8s-cert
-  namespace: vault
-spec:
-  secretName: vault-k8s-cert-tls
-
-  duration: 2160h # 90d
-  renewBefore: 168h # 7d
-
-  commonName: vault-nuc-k8s.vault.svc.cluster.local
-
-  dnsNames:
-    - vault-nuc-k8s
-    - vault-nuc-k8s.vault
-    - vault-nuc-k8s.vault.svc
-    - vault-nuc-k8s.vault.svc.cluster.local
-    - vault-nuc-k8s-active
-    - vault-nuc-k8s-active.vault
-    - vault-nuc-k8s-active.vault.svc
-    - vault-nuc-k8s-active.vault.svc.cluster.local
-    - '*.vault-nuc-k8s-internal'
-  ipAddresses:
-    - 127.0.0.1
-    - 10.0.2.6
-  privateKey:
-    algorithm: RSA
-    size: 2048
-    rotationPolicy: Always
-
-  usages:
-    - digital signature
-    - key encipherment
-    - server auth
-    - client auth
-
-  issuerRef:
-    name: vault-ca-issuer
-    kind: ClusterIssuer
-    group: cert-manager.io
+#apiVersion: cert-manager.io/v1
+#kind: ClusterIssuer
+#metadata:
+#  name: vault-ca-issuer
+#spec:
+#  ca:
+#    secretName: pvt-root-ca-secret
+#---
+#apiVersion: cert-manager.io/v1
+#kind: Certificate
+#metadata:
+#  name: vault-k8s-cert
+#  namespace: vault
+#spec:
+#  secretName: vault-k8s-cert-tls
+#
+#  duration: 2160h # 90d
+#  renewBefore: 168h # 7d
+#
+#  commonName: vault-nuc-k8s.vault.svc.cluster.local
+#
+#  dnsNames:
+#    - vault-nuc-k8s
+#    - vault-nuc-k8s.vault
+#    - vault-nuc-k8s.vault.svc
+#    - vault-nuc-k8s.vault.svc.cluster.local
+#    - vault-nuc-k8s-active
+#    - vault-nuc-k8s-active.vault
+#    - vault-nuc-k8s-active.vault.svc
+#    - vault-nuc-k8s-active.vault.svc.cluster.local
+#    - '*.vault-nuc-k8s-internal'
+#  ipAddresses:
+#    - 127.0.0.1
+#    - 10.0.2.6
+#  privateKey:
+#    algorithm: RSA
+#    size: 2048
+#    rotationPolicy: Always
+#
+#  usages:
+#    - digital signature
+#    - key encipherment
+#    - server auth
+#    - client auth
+#
+#  issuerRef:
+#    name: vault-ca-issuer
+#    kind: ClusterIssuer
+#    group: cert-manager.io
