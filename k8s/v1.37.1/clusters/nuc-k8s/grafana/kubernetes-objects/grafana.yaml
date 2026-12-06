@@ -48,20 +48,20 @@ spec:
           containers:
             - name: grafana
               env:
-                - name: GF_SECURITY_ADMIN_USER
-                  valueFrom:
-                    secretKeyRef:
-                      key: GF_SECURITY_ADMIN_USER
-                      name: grafana-admin-credentials
-                - name: GF_SECURITY_ADMIN_PASSWORD
-                  valueFrom:
-                    secretKeyRef:
-                      key: GF_SECURITY_ADMIN_PASSWORD
-                      name: grafana-admin-credentials
-  #                - name: GF_SECURITY_ADMIN_USER
-  #                  value: vault:secrets/data/dev/grafana/default#user
-  #                - name: GF_SECURITY_ADMIN_PASSWORD
-  #                  value: vault:secrets/data/dev/grafana/default#password
+#                - name: GF_SECURITY_ADMIN_USER
+#                  valueFrom:
+#                    secretKeyRef:
+#                      key: GF_SECURITY_ADMIN_USER
+#                      name: grafana-admin-credentials
+#                - name: GF_SECURITY_ADMIN_PASSWORD
+#                  valueFrom:
+#                    secretKeyRef:
+#                      key: GF_SECURITY_ADMIN_PASSWORD
+#                      name: grafana-admin-credentials
+                  - name: GF_SECURITY_ADMIN_USER
+                    value: vault:secrets/data/nuc-k8s/grafana/default#user
+                  - name: GF_SECURITY_ADMIN_PASSWORD
+                    value: vault:secrets/data/nuc-k8s/grafana/default#password
               securityContext:
                 readOnlyRootFilesystem: false
                 runAsUser: 472

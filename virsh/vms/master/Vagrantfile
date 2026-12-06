@@ -24,6 +24,10 @@ Vagrant.configure("2") do |config|
       libvirt.cpus   = CPU
       libvirt.mgmt_attach = false
 
+       # Primary disk (vda) tuning
+      libvirt.disk_bus = "virtio"
+      libvirt.disk_driver :cache => "none", :io => "native", :discard => "unmap"
+
       # Disable graphics completely
       libvirt.graphics_type = "none"
       libvirt.graphics_autoport = false

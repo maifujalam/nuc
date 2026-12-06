@@ -1,0 +1,15 @@
+a. halt the master vm: vagrant halt master
+b. sudo virt-xml master_master --edit target=vda --disk driver.cache=none,driver.io=native,driver.discard=unmap
+
+verify:
+alam@ALAM-NUC:~/projects/nuc/virsh/vms/master$ virsh dumpxml master_master | grep -A 5 "<disk"
+    <disk type='file' device='disk'>
+      <driver name='qemu' type='qcow2' cache='none' io='native' discard='unmap'/>
+      <source file='/var/lib/libvirt/images/master_master.img'/>
+      <target dev='vda' bus='virtio'/>
+      <alias name='ua-box-volume-0'/>
+      <address type='pci' domain='0x0000' bus='0x00' slot='0x02' function='0x0'/>
+alam@ALAM-NUC:~/projects/nuc/virsh/vms/master$
+
+
+c. vagrant reload master --provision
