@@ -1,0 +1,39 @@
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: ip-pool-0
+  namespace: metallb-system
+spec:
+  addresses:
+    - 192.168.100.20-192.168.100.50
+  autoAssign: true
+---
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: ip-pool-1
+  namespace: metallb-system
+spec:
+  addresses:
+    - 192.168.100.51-192.168.100.100
+  autoAssign: true
+---
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: ip-pool-2
+  namespace: metallb-system
+spec:
+  addresses:
+    - 192.168.100.101-192.168.100.150
+  autoAssign: true
+---
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: ip-pool-3
+  namespace: metallb-system
+spec:
+  addresses:
+    - 192.168.100.151-192.168.100.200
+  autoAssign: true

@@ -1,0 +1,18 @@
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: prefer-edge
+  namespace: metallb-system
+spec:
+  ipAddressPools:
+    - ip-pool-0
+    - ip-pool-1
+    - ip-pool-2
+    - ip-pool-3
+  preferredNodeSelectors:
+    - weight: 100
+      preference:
+        matchLabels:
+          kubernetes.io/hostname: master
+  interfaces:
+    - eth1
