@@ -9,10 +9,8 @@ spec:
     - ip-pool-1
     - ip-pool-2
     - ip-pool-3
-  preferredNodeSelectors:
-    - weight: 100
-      preference:
-        matchLabels:
-          kubernetes.io/hostname: master
+  nodeSelectors:
+    - matchLabels:
+        kubernetes.io/hostname: master
   interfaces:
     - eth1
