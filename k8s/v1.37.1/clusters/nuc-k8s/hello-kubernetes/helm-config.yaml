@@ -34,7 +34,7 @@ message: Hi Alam.
 service:
   externalPort: 443
   port: 8080
-  type: ClusterIP
+  type: LoadBalancer               # ClusterIP
 autoscaling:
   enabled: true
   minReplicas: 2
