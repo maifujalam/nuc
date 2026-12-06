@@ -41,8 +41,8 @@ spec:
 #              vault.security.banzaicloud.io/vault-role: vault-init-readonly
 #              vault.security.banzaicloud.io/vault-path: kubernetes-insecure
 #              vault.security.banzaicloud.io/vault-skip-verify: "true"
-            vault.security.banzaicloud.io/vault-addr: "https://vault.maifuj.com" # optional, the address of the Vault service, default values is https://vault:8200
-            vault.security.banzaicloud.io/vault-role: "vault-readonly" # optional, t
+            #vault.security.banzaicloud.io/vault-addr: "https://vault.maifuj.com" # optional, the address of the Vault service, default values is https://vault:8200
+            #vault.security.banzaicloud.io/vault-role: "vault-readonly" # optional, t
         spec:
           securityContext:
             fsGroupChangePolicy: OnRootMismatch
@@ -60,10 +60,10 @@ spec:
 #                    secretKeyRef:
 #                      key: GF_SECURITY_ADMIN_PASSWORD
 #                      name: grafana-admin-credentials
-                  - name: GF_SECURITY_ADMIN_USER
-                    value: vault:secrets/data/nuc-k8s/grafana/default#user
-                  - name: GF_SECURITY_ADMIN_PASSWORD
-                    value: vault:secrets/data/nuc-k8s/grafana/default#password
+#                  - name: GF_SECURITY_ADMIN_USER
+#                    value: vault:secrets/data/nuc-k8s/grafana/default#user
+#                  - name: GF_SECURITY_ADMIN_PASSWORD
+#                    value: vault:secrets/data/nuc-k8s/grafana/default#password
               securityContext:
                 readOnlyRootFilesystem: false
                 runAsUser: 472
