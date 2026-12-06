@@ -46,7 +46,7 @@ service:
   # -- Webhook service name
   name: vault-secrets-webhook
   # -- Webhook service type
-  type: ClusterIP
+  type: NodePort
   # -- Webhook service external port
   externalPort: 443
   # -- Webhook service internal port
