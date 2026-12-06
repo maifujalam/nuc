@@ -41,6 +41,8 @@ spec:
 #              vault.security.banzaicloud.io/vault-role: vault-init-readonly
 #              vault.security.banzaicloud.io/vault-path: kubernetes-insecure
 #              vault.security.banzaicloud.io/vault-skip-verify: "true"
+            vault.security.banzaicloud.io/vault-addr: "https://vault.maifuj.com" # optional, the address of the Vault service, default values is https://vault:8200
+            vault.security.banzaicloud.io/vault-role: "vault-readonly" # optional, t
         spec:
           securityContext:
             fsGroupChangePolicy: OnRootMismatch
