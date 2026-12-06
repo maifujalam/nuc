@@ -27,6 +27,6 @@ EOF
     policies=read-only
 
 Validate:
-1. vault kv put secrets/data/demosecret/aws AWS_SECRET_ACCESS_KEY=dummy-secret
-2. vault kv get secrets/data/demosecret/aws
+1. vault kv put secrets/demosecret/aws AWS_SECRET_ACCESS_KEY=dummy-secret-1111
+2. vault kv get secrets/demosecret/aws
 3. k apply -f vault-test.yaml

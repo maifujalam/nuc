@@ -1,0 +1,4 @@
+---
+namespace: metallb-system
+chart_name: metallb
+chart_version: 0.16.1
