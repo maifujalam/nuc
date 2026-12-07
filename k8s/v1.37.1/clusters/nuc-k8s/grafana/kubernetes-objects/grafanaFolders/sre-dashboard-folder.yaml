@@ -8,4 +8,3 @@ spec:
     matchLabels:
       dashboards: grafana
   title: sre
-  resyncPeriod: 5m
