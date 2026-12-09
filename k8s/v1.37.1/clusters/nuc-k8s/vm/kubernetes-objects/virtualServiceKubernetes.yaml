@@ -11,7 +11,7 @@ spec:
   http:
     - route:
         - destination:
-            host: vmagent-vm-dev-victoria-metrics-k8s-stack.vm.svc.cluster.local
+            host: vmagent-vm-nuc-k8s-victoria-metrics-k8s-stack.vm.svc.cluster.local
             port:
               number: 8429
 ---

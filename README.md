@@ -42,7 +42,8 @@ Preconfigure:
    - Hashicorp vault
    - MetalLB
    - Grafana
-   - VM
+   - VM (Fix metrics of k8s components in Grafana dashboard)
+   - 
   
 Get the route details:
 ip route get 10.8.0.1
