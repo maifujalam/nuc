@@ -52,3 +52,7 @@ spec:
         syncOptions:
           - CreateNamespace=true
           - ApplyOutOfSyncOnly=true
+      ignoreDifferences:
+      - kind: "Secret"
+        jsonPointers:
+          - /data
