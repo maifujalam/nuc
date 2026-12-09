@@ -42,7 +42,7 @@ Preconfigure:
    - Hashicorp vault
    - MetalLB
    - Grafana
-   - VM (Fix metrics of k8s components in Grafana dashboard)
+   - VM (Fix metrics etcd,kube-controller,kube-scheduler)
    - 
   
 Get the route details:
