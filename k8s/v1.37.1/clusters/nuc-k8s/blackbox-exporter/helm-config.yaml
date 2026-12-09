@@ -206,7 +206,7 @@ priorityClassName: ""
 service:
   annotations: {}
   labels: {}
-  type: loadBalancer
+  type: LoadBalancer
   port: 9115
   ipDualStack:
     enabled: false
