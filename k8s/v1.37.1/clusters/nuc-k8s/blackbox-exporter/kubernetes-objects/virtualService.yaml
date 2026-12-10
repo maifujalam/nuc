@@ -9,5 +9,5 @@ spec:
   http:
     - route:
         - destination:
-            host: blackbox-exporter-dev-prometheus-blackbox-exporter.blackbox-exporter.svc.cluster.local
+            host: blackbox-exporter-nuc-k8s-prometheus-blackbox-exporter.blackbox-exporter.svc.cluster.local
             port: {number: 9115}
