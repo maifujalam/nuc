@@ -207,7 +207,7 @@ service:
   annotations: {}
   labels: {}
   type: LoadBalancer
-  port: 9115
+  port: 80
   ipDualStack:
     enabled: false
     ipFamilies: ["IPv6", "IPv4"]
@@ -489,7 +489,7 @@ verticalPodAutoscaler:
     updateMode: Auto
 
 configReloader:
-  enabled: false
+  enabled: true
   containerPort: 8080
   config:
     logFormat: logfmt
@@ -528,6 +528,7 @@ configReloader:
   service:
     port: 8080
   serviceMonitor:
+    enabled: true
     selfMonitor:
       additionalMetricsRelabels: {}
       additionalRelabeling: []
