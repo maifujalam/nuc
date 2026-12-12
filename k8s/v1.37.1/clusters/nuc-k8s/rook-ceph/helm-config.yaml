@@ -352,10 +352,10 @@ cephClusterSpec:
         memory: "256Mi"
     osd:
       limits:
-        memory: "4Gi"
+        memory: "2Gi"
       requests:
-        cpu: "100m"
-        memory: "256Mi"
+        cpu: "300m"
+        memory: "1Gi"
     prepareosd:
       # limits: It is not recommended to set limits on the OSD prepare job
       #         since it's a one-time burst for memory that must be allowed to
@@ -376,10 +376,10 @@ cephClusterSpec:
         memory: "40Mi"
     crashcollector:
       limits:
-        memory: "60Mi"
+        memory: "64Mi"
       requests:
-        cpu: "100m"
-        memory: "60Mi"
+        cpu: "10m"
+        memory: "32Mi"
     logcollector:
       limits:
         memory: "1Gi"
