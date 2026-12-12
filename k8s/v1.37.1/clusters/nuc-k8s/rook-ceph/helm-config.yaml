@@ -342,7 +342,7 @@ cephClusterSpec:
       limits:
         memory: "1Gi"
       requests:
-        cpu: "100m"
+        cpu: "10m"
         memory: "256Mi"
     mon:
       limits:
