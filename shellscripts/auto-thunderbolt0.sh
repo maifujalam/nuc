@@ -4,6 +4,7 @@ IFACE="thunderbolt0"
 
 # Check interface exists
 if ! ip link show "$IFACE" >/dev/null 2>&1; then
+    echo "thunderbolt0 interface not found"
     exit 0
 fi
 
@@ -13,6 +14,7 @@ STATE="${STATE%% *}"
 
 # Already connected
 if [[ "$STATE" == "100" ]]; then
+    echo "thunderbolt0 is already connected, no recovery needed"
     exit 0
 fi
 
