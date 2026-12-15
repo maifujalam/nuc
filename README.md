@@ -7,17 +7,23 @@ Preconfigure:
 - In MAC Static IP is configured at 192.168.10.1 with netmast 255.255.255.0 and dns 8.8.8.8
 - IN NUC Static IP is configured at 192.168.10.2 with netmast 255.255.255.0 with below netplan.Stored at /etc/netplan/thunderbolt.yaml and apply with netplan apply command.
   ```yaml
-  network:
-    version: 2
-    ethernets:
-      thunderbolt0:
-        addresses: [192.168.10.2/24]
-        routes: 
-          - to: default
-            via: 192.168.10.1
-        nameservers:
-          addresses: [8.8.8.8,1.1.1.1]
+network:
+  version: 2
+  renderer: NetworkManager
+  ethernets:
+    thunderbolt0:
+      dhcp4: false
+      addresses:
+        - 172.16.0.2/16
+      optional: true
+      networkmanager:
+        passthrough:
+          connection.autoconnect: "true"
+          ipv4.never-default: "true"
   ```
+  - sudo chmod 600 /etc/netplan/thunderbolt.yaml
+  - sudo netplan generate && sudo netplan apply
+  - sudo systemctl restart NetworkManager
   - MAC (192.16810.1) can ping NUC (192.168.10.2)
   - For display sharing connect with HDMI.
   - [Optional] For virtual display sharing connect with NUC, connect with dummy hdmi dongle. This is just to trick the NUC GPU to think that it has a display connected.
