@@ -73,3 +73,10 @@ Resize the partition and filesystem inside the VM:
 3. Resize the partition: sudo growpart /dev/vdb 1
 4. Resize the filesystem: sudo resize2fs /dev/vdb1
 5. Verify the new size: lsblk -f
+
+
+Create VMs:
+sudo cp -r vms /var/
+sudo chmod 777 -R /var/vms/
+cd /var/vms/
+vagrant up --provider=libvirt  [only on nuc]

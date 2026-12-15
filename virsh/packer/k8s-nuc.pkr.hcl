@@ -13,10 +13,10 @@ packer {
 
 source "qemu" "k8s" {
   iso_url      = "ubuntu-26.04-minimal-cloudimg-amd64v3.img"
-  iso_checksum = "sha256:f606650ca7275bb88f6cac8fd5eb3e6d711064197f667250552325e076450e7c"
+  iso_checksum = "none"
   disk_image   = true
   format       = "qcow2"
-  disk_size    = "20480"
+  disk_size    = "30720" # 30GB
 
   accelerator = "kvm"
   memory      = 4096
@@ -60,6 +60,9 @@ build {
   provisioner "shell" {
     script = "install-k8s.sh"
   }
+    provisioner "shell" {
+        script = "optimize.sh"
+    }
   provisioner "shell" {
     script = "cleanup.sh"
   }

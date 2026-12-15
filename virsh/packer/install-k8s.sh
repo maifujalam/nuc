@@ -18,31 +18,17 @@ $APT update
 $APT full-upgrade
 
 # containerd/runc are NOT installed from apt: Ubuntu's packages lag upstream.
-$APT install \
-  ansible \
-  iputils-ping \
-  htop \
-  build-essential \
-  unzip \
-  tree \
-  gpg \
-  git \
-  curl \
-  python3-pip \
-  python3-venv \
-  net-tools \
-  wget \
-  vim \
-  jq \
-  nfs-common \
-  chrony \
-  bash-completion \
-  ca-certificates \
-  socat \
-  conntrack \
-  ebtables \
-  dnsutils \
-  ethtool
+sudo DEBIAN_FRONTEND=noninteractive \
+apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    iputils-ping \
+    socat \
+    conntrack \
+    iptables \
+    ethtool \
+    chrony \
+    vim-tiny
 
 # ---------------------------------------------------------------- kernel modules + sysctl
 cat <<EOF | sudo tee /etc/modules-load.d/k8s.conf
