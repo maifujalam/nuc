@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 
 IFACE="thunderbolt0"
+PROFILE="netplan-thunderbolt0"
+
+echo "Checking $IFACE connection..."
 
 # Check interface exists
 if ! ip link show "$IFACE" >/dev/null 2>&1; then
-    echo "thunderbolt0 interface not found"
+    echo "WARNING: $IFACE interface not found"
     exit 0
 fi
 
@@ -12,22 +15,30 @@ fi
 STATE=$(nmcli -g GENERAL.STATE device show "$IFACE" 2>/dev/null)
 STATE="${STATE%% *}"
 
+echo "$IFACE current state: $STATE"
+
 # Already connected
 if [[ "$STATE" == "100" ]]; then
-    echo "thunderbolt0 is already connected, no recovery needed"
+    echo "$IFACE is already connected, no recovery needed"
     exit 0
 fi
 
-logger -t thunderbolt-recover \
-    "$IFACE state=$STATE, attempting recovery"
+echo "$IFACE is disconnected (state=$STATE), attempting recovery..."
 
 # Ensure NetworkManager manages interface
+echo "Enabling NetworkManager management for $IFACE..."
 nmcli device set "$IFACE" managed yes
 
 # Bring interface UP
+echo "Bringing $IFACE UP..."
 ip link set dev "$IFACE" up
 
-# Reconnect the existing Netplan profile
-nmcli connection up "netplan-thunderbolt0" \
-    ifname "$IFACE" || \
-    logger -t thunderbolt-recover "Recovery failed"
+# Reconnect existing Netplan profile
+echo "Activating NetworkManager profile: $PROFILE"
+
+if nmcli connection up "$PROFILE" ifname "$IFACE"; then
+    echo "SUCCESS: $IFACE recovered successfully"
+else
+    echo "ERROR: Failed to recover $IFACE"
+    exit 1
+fi
