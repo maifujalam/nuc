@@ -19,7 +19,7 @@ cat > "${WORK_DIR}/metadata.json" <<EOF
 {
   "provider": "libvirt",
   "format": "qcow2",
-  "virtual_size": 20
+  "virtual_size": 30
 }
 EOF
 
