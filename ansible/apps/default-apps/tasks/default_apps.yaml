@@ -248,7 +248,9 @@
     executable: /bin/bash
   register: argocd_login
   changed_when: false
-  no_log: true
+  retries: 10
+  delay: 15
+  until: argocd_login.rc == 0
   tags:
     - kubeconfig
 
