@@ -1,5 +1,8 @@
 #!/bin/bash
-printf "\n\nDownloading Images for k8s\n\n"
-kubeadm config images list
-sudo kubeadm config images pull
-printf "\n\nDownload Images for k8s  is Successful. \n\n"
+
+printf "\n\nDownloading Images for k8s $1 \n\n"
+
+kubeadm config images list --version "$1"
+sudo kubeadm config images pull --version "$1"
+
+printf "\n\nDownload Images for k8s is Successful.\n\n"

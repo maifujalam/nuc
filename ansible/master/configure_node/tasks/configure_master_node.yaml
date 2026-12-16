@@ -8,7 +8,7 @@
 
 - name: "Pre-pull kubernetes images v{{ KUBERNETES_VERSION }} "
   become: true
-  shell: bash /home/{{USER}}/{{PROJECT_PATH}}/k8s/v{{KUBERNETES_VERSION}}/5_kubernetes_images.sh
+  shell: bash /home/{{USER}}/{{PROJECT_PATH}}/k8s/v{{KUBERNETES_VERSION}}/5_kubernetes_images.sh {{ KUBERNETES_VERSION }}
 
 - name: Configure helm
   become: true
