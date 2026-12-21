@@ -44,14 +44,14 @@ sysctl -w net.ipv4.ip_forward=1
 $IPTABLES -I FORWARD 1 \
     -i wlo1 \
     -o vm-local \
-    -m comment --comment "WiFi to VM network" \
+    -m comment --comment "All WiFi to VM network" \
     -j ACCEPT
 
 # VM -> Wi-Fi
 $IPTABLES -I FORWARD 2 \
     -i vm-local \
     -o wlo1 \
-    -m comment --comment "VM network to WiFi" \
+    -m comment --comment "All VM network to WiFi" \
     -j ACCEPT
 
 
@@ -63,14 +63,14 @@ $IPTABLES -I FORWARD 2 \
 $IPTABLES -I FORWARD 3 \
     -i thunderbolt0 \
     -o vm-local \
-    -m comment --comment "Thunderbolt to VM network" \
+    -m comment --comment "All Thunderbolt to VM network" \
     -j ACCEPT
 
 # VM -> Thunderbolt
 $IPTABLES -I FORWARD 4 \
     -i vm-local \
     -o thunderbolt0 \
-    -m comment --comment "VM network to Thunderbolt" \
+    -m comment --comment "All VM network to Thunderbolt" \
     -j ACCEPT
 
 
@@ -82,19 +82,19 @@ $IPTABLES -I FORWARD 4 \
 $IPTABLES -I FORWARD 5 \
     -i tun0 \
     -o vm-local \
-    -j ACCEPT \
-    -m comment --comment "OpenVPN to VM network"
+    -m comment --comment "All OpenVPN to VM network" \
+    -j ACCEPT
 
 # VM -> VPN
 $IPTABLES -I FORWARD 6 \
     -i vm-local \
     -o tun0 \
     -j ACCEPT \
-    -m comment --comment "VM network to OpenVPN"
+    -m comment --comment "All VM network to OpenVPN"
 
 
 echo
-echo "Forwarding rules configured successfully."
+echo "Forwarding rules configured successfully at Device Level."
 echo
 
 # Display resulting rules

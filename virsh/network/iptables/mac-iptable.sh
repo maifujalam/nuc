@@ -3,7 +3,7 @@
 DEST="192.168.100.0/24"
 
 WIFI_IF="en0"
-WIFI_GW="192.168.1.69"
+WIFI_GW="192.168.0.9"
 
 TB_IF="bridge0"
 TB_GW="192.168.10.2"
@@ -22,7 +22,8 @@ if ifconfig "$TB_IF" 2>/dev/null | grep -q "inet 192.168.10."; then
 fi
 
 # Otherwise use Wi-Fi
-if ifconfig "$WIFI_IF" 2>/dev/null | grep -q "inet 192.168.1."; then
+echo "Wifi $WIFI_IF detected - routing via $WIFI_GW"
+if ifconfig "$WIFI_IF" | grep -q "inet 192.168.0."; then
     echo "Wi-Fi detected - routing via $WIFI_GW"
     sudo route -n add -net "$DEST" "$WIFI_GW"
     echo "Wi-Fi route added."
