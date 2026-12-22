@@ -3,7 +3,7 @@
 DEST="192.168.100.0/24"
 
 WIFI_IF="en0"
-WIFI_GW="192.168.0.1"
+WIFI_GW="192.168.0.10"  # NUCs wifi IP
 
 TB_IF="bridge0"
 TB_GW="192.168.10.2"
@@ -30,6 +30,6 @@ if ifconfig "$WIFI_IF" | grep -q "inet 192.168.0."; then
     netstat -rn | grep -i 192.168.100
     exit 0
 fi
-
+ip route get 1.1.1.1
 echo "Neither Thunderbolt nor Wi-Fi route to NUC is available."
 exit 1

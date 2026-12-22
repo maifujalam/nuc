@@ -92,6 +92,11 @@ $IPTABLES -I FORWARD 6 \
     -j ACCEPT \
     -m comment --comment "All VM network to OpenVPN"
 
+echo "MASQUERADE the VM network to Wi-Fi"
+$IPTABLES -t nat -A POSTROUTING \
+  -s 192.168.50.0/24 \
+  -o wlo1 \
+  -j MASQUERADE
 
 echo
 echo "Forwarding rules configured successfully at Device Level."
