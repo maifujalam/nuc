@@ -1,22 +1,6 @@
 # "_internal_defaults_do_not_set" is a workaround for Helm limitations. Users should NOT set "._internal_defaults_do_not_set" explicitly, but rather directly set the fields internally.
 # For instance, instead of `--set _internal_defaults_do_not_set.foo=bar``, just set `--set foo=bar`.
 _internal_defaults_do_not_set:
-  autoscaleEnabled: true
-  autoscaleMin: 1
-  autoscaleMax: 5
-  autoscaleBehavior: {}
-  replicaCount: 1
-  rollingMaxSurge: 100%
-  rollingMaxUnavailable: 25%
-
-  hub: ""
-  tag: ""
-  variant: ""
-
-  # Can be a full hub/image:tag
-  image: pilot
-  traceSampling: 1.0
-
   # Resources for a small pilot install
   resources:
     requests:
@@ -79,6 +63,10 @@ _internal_defaults_do_not_set:
   sidecarInjectorWebhookAnnotations: {}
 
   topologySpreadConstraints: []
+
+  # The duration in seconds the istiod pod needs to terminate gracefully.
+  # Defaults to the Kubernetes default of 30 seconds.
+  terminationGracePeriodSeconds: 30
 
   # You can use jwksResolverExtraRootCA to provide a root certificate
   # in PEM format. This will then be trusted by pilot when resolving
@@ -259,9 +247,9 @@ _internal_defaults_do_not_set:
     # Default hub for Istio images.
     # Releases are published to docker hub under 'istio' project.
     # Dev builds from prow are on registry.istio.io/testing.
-    hub: registry.istio.io/release
+    hub: docker.io/istio
     # Default tag for Istio images.
-    tag: 1.30.3
+    tag: 1.32.1
     # Variant of the image to use.
     # Currently supported are: [debug, distroless]
     variant: ""
@@ -416,13 +404,6 @@ _internal_defaults_do_not_set:
       tracer: "none"
 
     proxy_init:
-      resources:
-        requests:
-          cpu: 10m
-          memory: 64Mi
-        limits:
-          cpu: 100m
-          memory: 128Mi
       # Base name for the proxy_init container, used to configure iptables.
       image: proxyv2
       # Bypasses iptables idempotency handling, and attempts to apply iptables rules regardless of table state, which may cause unrecoverable failures.
@@ -441,6 +422,11 @@ _internal_defaults_do_not_set:
     # CSR clients such as the Istio Agent and ingress gateways can use this to specify the CA endpoint.
     # If not set explicitly, default to the Istio discovery address.
     caAddress: ""
+
+    # Select a custom name for istiod's CA root cert. When set, this is used as the
+    # ConfigMap name, and as the suffix of the ClusterTrustBundle name
+    # (istio.io:istiod-ca:<trustBundleName>).
+    trustBundleName: ""
 
     # Enable control of remote clusters.
     externalIstiod: false
@@ -549,54 +535,3 @@ _internal_defaults_do_not_set:
         limits:
           cpu: 100m
           memory: 128Mi
-
-      # If specified, affinity defines the scheduling constraints of waypoint pods.
-      affinity: {}
-
-      # Topology Spread Constraints for the waypoint proxy.
-      topologySpreadConstraints: []
-
-      # Node labels for the waypoint proxy.
-      nodeSelector: {}
-
-      # Tolerations for the waypoint proxy.
-      tolerations: []
-
-  base:
-    # For istioctl usage to disable istio config crds in base
-    enableIstioConfigCRDs: true
-    # Override the failurePolicy for the validation webhook.
-    # By default, the webhook starts with "Ignore" and istiod flips it to "Fail" once ready.
-    # Set to "Fail" to avoid the flip-flop, which is useful for server-side apply tools
-    # that do not support .Release.IsUpgrade (e.g. helm template | kubectl apply --server-side).
-    # validationFailurePolicy: Fail
-
-  # Gateway Settings
-  gateways:
-    # Define the security context for the pod.
-    # If unset, this will be automatically set to the minimum privileges required to bind to port 80 and 443.
-    # On Kubernetes 1.22+, this only requires the `net.ipv4.ip_unprivileged_port_start` sysctl.
-    securityContext: {}
-
-    # Set to `type: RuntimeDefault` to use the default profile for templated gateways, if your container runtime supports it
-    seccompProfile: {}
-
-  # gatewayClasses allows customizing the configuration of the default deployment of Gateways per GatewayClass.
-  # For example:
-  # gatewayClasses:
-  #   istio:
-  #     service:
-  #       spec:
-  #         type: ClusterIP
-  # Per-Gateway configuration can also be set in the `Gateway.spec.infrastructure.parametersRef` field.
-  gatewayClasses: {}
-
-  pdb:
-    # -- Minimum available pods set in PodDisruptionBudget.
-    # Define either 'minAvailable' or 'maxUnavailable', never both.
-    minAvailable: 1
-    # -- Maximum unavailable pods set in PodDisruptionBudget. If set, 'minAvailable' is ignored.
-    # maxUnavailable: 1
-    # -- Eviction policy for unhealthy pods guarded by PodDisruptionBudget.
-    # Ref: https://kubernetes.io/blog/2023/01/06/unhealthy-pod-eviction-policy-for-pdbs/
-    unhealthyPodEvictionPolicy: ""
