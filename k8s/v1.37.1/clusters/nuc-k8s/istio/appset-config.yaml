@@ -1,4 +1,4 @@
 ---
 namespace: istio-system
 chart_name: istiod
-chart_version: 1.30.3
+chart_version: 1.32.1
