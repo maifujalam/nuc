@@ -1,17 +1,17 @@
-apiVersion: networking.istio.io/v1
-kind: Gateway
-metadata:
-  name: elastic-gateway-tls-passthrough
-  namespace: istio-ingress
-spec:
-  selector:
-    istio: ingress--nuc-k8s
-  servers:
-    - port:
-        number: 443
-        name: elastic-https-passthrough
-        protocol: HTTPS
-      hosts:
-        - elastic.maifuj.com
-      tls:
-        mode: PASSTHROUGH
+#apiVersion: networking.istio.io/v1
+#kind: Gateway
+#metadata:
+#  name: elastic-gateway-tls-passthrough
+#  namespace: istio-ingress
+#spec:
+#  selector:
+#    istio: ingress--nuc-k8s
+#  servers:
+#    - port:
+#        number: 443
+#        name: elastic-https-passthrough
+#        protocol: HTTPS
+#      hosts:
+#        - elastic.maifuj.com
+#      tls:
+#        mode: PASSTHROUGH
