@@ -1,5 +1,4 @@
 ---
-namespace: istio-ingress
+namespace: istio-system
 chart_name: gateway
-chart_version: 1.30.3
-cluster_name: nuc-k8s
+chart_version: 1.32.1
