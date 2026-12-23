@@ -41,7 +41,7 @@ spec:
           ref: values
         - repoURL: https://github.com/maifujalam/nuc.git
           targetRevision: main
-          path: k8s/v1.36.2/clusters/dev/jenkins/kubernetes-objects
+          path: k8s/v1.37.1/clusters//jenkins/kubernetes-objects
           directory:
             recurse: true
       destination:
