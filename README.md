@@ -43,10 +43,11 @@ network:
    - Cert-manager [ Skip the service monitor,later we will do it]
    - Istio
    - Istio-ingress
+   - MetalLB
    - ArgoCD (Srvice file install with kubectl)
    - RookCeph
    - Hashicorp vault
-   - MetalLB
+
    - Grafana
    - VM (Fix metrics etcd,kube-controller,kube-scheduler)
    - 
