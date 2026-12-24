@@ -9,7 +9,7 @@ sudo systemctl restart pihole-FTL
 
 http://13.233.54.234:8080/admin/
 
-sudo pihole -r
+sudo pihole -r  # Reinstall pihole.
 sudo pihole status
 sudo pihole setpassword ""
 

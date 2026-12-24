@@ -47,7 +47,6 @@ network:
    - ArgoCD (Srvice file install with kubectl)
    - RookCeph
    - Hashicorp vault
-
    - Grafana
    - VM (Fix metrics etcd,kube-controller,kube-scheduler)
    - 
