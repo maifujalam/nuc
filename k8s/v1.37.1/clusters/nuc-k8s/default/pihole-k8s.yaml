@@ -83,7 +83,7 @@ spec:
             - --source=service
             - --source=ingress
             - --registry=noop
-            - --policy=upsert-only
+            - --policy=upsert-only   # Only insert or update DNS records, do not delete them. for sync: --policy=sync.
             - --provider=pihole
             - --log-level=debug
             - --pihole-server=http://192.168.0.10:80
