@@ -1,4 +1,4 @@
-Create network:-
+Create NUC network:-
 1. List networks:
 virsh net-list --all
 2. Create a new nat network:
@@ -6,10 +6,31 @@ virsh net-list --all
    b. sudo virsh net-autostart vm-nat
    c. sudo virsh net-start vm-nat
 
-Create a new bridge network:
+3. Create a new bridge network:
    a. sudo virsh net-define vm-local.xml
    b. sudo virsh net-autostart vm-local
    c. sudo virsh net-start vm-local
+
+
+To destroy NIC:
+sudo virsh net-undefine vm-nat
+sudo virsh net-destroy  vm-nat
+
+
+Fix DNS:
+resolvectl query registry.k8s.io
+cat /etc/resolv.conf
+
+sudo virsh net-list --all
+sudo systemctl stop openvpn-client@nuc.service
+sudo virsh net-start vm-nat
+sudo systemctl start --now openvpn-client@nuc.service
+sudo systemctl restart vm-autostart.service
+sudo systemctl status vm-autostart.service
+cat /etc/resolv.conf
+resolvectl status
+
+
 
 sudo virsh -c qemu:///system list --all
 vagrant global-status
@@ -51,10 +72,15 @@ EOF
       version: 2
       ethernets:
         eth1:
+          nameservers:
+            addresses:
+              - 192.168.0.10
           routes:
             - to: 192.168.10.0/24
               via: 192.168.100.1
             - to: 192.168.1.0/24
+              via: 192.168.100.1
+            - to: 192.168.0.0/24
               via: 192.168.100.1
             - to: 10.8.0.0/24
               via: 192.168.100.1

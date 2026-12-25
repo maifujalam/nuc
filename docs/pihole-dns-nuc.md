@@ -13,3 +13,10 @@ data:
 kind: Secret
 metadata:
   name: pihole-password
+
+vi /etc/pihole/pihole.toml
+[dns]
+interface = "enp86s0"
+listeningMode = "ALL"
+
+    restart pihole-FTL: sudo systemctl restart pihole-FTL
