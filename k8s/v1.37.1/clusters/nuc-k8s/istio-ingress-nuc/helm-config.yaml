@@ -59,7 +59,8 @@ _internal_defaults_do_not_set:
       port: 443
       protocol: TCP
       targetPort: 8443
-    annotations: {}
+    annotations:
+      external-dns.kubernetes.io/hostname: argocd.nuc.com
     loadBalancerIP: ""
     loadBalancerSourceRanges: []
     externalTrafficPolicy: ""
