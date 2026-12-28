@@ -1,0 +1,27 @@
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: gateway-https-nuc
+  namespace: istio-system
+spec:
+  selector:
+    istio: ingress-nuc-k8s
+  servers:
+    - port:
+        number: 8443
+        name: https
+        protocol: HTTPS
+      hosts:
+        - "*.nuc.com"
+      tls:
+        mode: SIMPLE
+        credentialName: wildcard-certificate-secret
+    - port:
+        number: 8080
+        name: http
+        protocol: HTTP
+      hosts:
+        - "*.nuc.com"
+      tls:
+        httpsRedirect: true   # 301 to https, no VirtualService needed
+
