@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: istio-ingress-nuc-appset
+  name: istio-ingress-local-appset
   namespace: argo-cd
 spec:
   goTemplate: true
@@ -13,7 +13,7 @@ spec:
               repoURL: https://github.com/maifujalam/nuc.git
               revision: main
               files:
-                - path: k8s/v1.37.1/clusters/*/istio-ingress-nuc/appset-config.yaml
+                - path: k8s/v1.37.1/clusters/*/istio-ingress-local/appset-config.yaml
           - clusters:
               selector:
                 matchLabels:
