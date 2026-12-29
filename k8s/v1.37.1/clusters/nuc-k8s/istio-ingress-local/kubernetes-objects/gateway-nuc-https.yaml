@@ -8,7 +8,7 @@ spec:
     istio: ingress-nuc-k8s
   servers:
     - port:
-        number: 9443
+        number: 8443
         name: https
         protocol: HTTPS
       hosts:
@@ -17,7 +17,7 @@ spec:
         mode: SIMPLE
         credentialName: nuc-certificate-secret
     - port:
-        number: 80
+        number: 8080
         name: http
         protocol: HTTP
       hosts:
