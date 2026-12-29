@@ -5,7 +5,7 @@ metadata:
   namespace: rook-ceph
 spec:
   hosts: ["ceph.maifuj.com"]
-  gateways: ["istio-ingress/gateway-https"]
+  gateways: ["istio-system/gateway-https"]
   http:
     - route:
         - destination:

@@ -5,7 +5,7 @@ metadata:
   namespace: argo-cd
 spec:
   hosts: ["argocd.maifuj.com"]
-  gateways: ["istio-ingress/gateway-https"]
+  gateways: ["istio-system/gateway-https"]
   http:
     - route:
         - destination:
