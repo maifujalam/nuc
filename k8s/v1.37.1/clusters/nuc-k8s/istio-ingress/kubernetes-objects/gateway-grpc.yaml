@@ -2,7 +2,7 @@
 #kind: Gateway
 #metadata:
 #  name: gateway-grpc
-#  namespace: istio-ingress
+#  namespace: istio-system
 #spec:
 #  selector:
 #    istio: ingress-dev
