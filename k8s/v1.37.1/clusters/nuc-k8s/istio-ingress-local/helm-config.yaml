@@ -60,7 +60,7 @@ _internal_defaults_do_not_set:
       protocol: TCP
       targetPort: 8443
     annotations:
-      external-dns.kubernetes.io/hostname: istio-ingress-local.nuc.com
+      external-dns.kubernetes.io/hostname: "*.nuc.com"
     loadBalancerIP: ""
     loadBalancerSourceRanges: []
     externalTrafficPolicy: ""
