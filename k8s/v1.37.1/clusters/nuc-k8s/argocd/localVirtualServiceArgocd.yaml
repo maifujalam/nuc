@@ -1,7 +1,7 @@
 apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
-  name: argocd-virtual-service
+  name: argocd-local-virtual-service
   namespace: argo-cd
 spec:
   hosts: ["argocd.nuc.com"]
