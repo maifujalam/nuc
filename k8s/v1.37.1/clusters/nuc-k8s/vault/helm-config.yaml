@@ -938,9 +938,9 @@ server:
         telemetry {
           unauthenticated_metrics_access = "true"
         }
-        tls_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
-        tls_key_file  = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
-        # tls_client_ca_file = "/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt"
+        tls_cert_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/tls.crt"
+        tls_key_file  = "/vault/userconfig/vault-tls/vault-local-certificate-secret/tls.key"
+        tls_client_ca_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/ca.crt"
       }
       storage "file" {
         path = "/vault/data"
@@ -1041,9 +1041,9 @@ server:
           # autopilot_redundancy_zone = "VAULT_REDUNDANCY_ZONE"
           retry_join {
             leader_api_addr = "https://vault-nuc-k8s-0.vault-nuc-k8s-internal:8200"
-            # leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-k8s-cert-tls/ca.crt"
-            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
-            leader_client_key_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
+            leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/ca.crt"
+            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/tls.crt"
+            leader_client_key_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/tls.key"
           }
 
           retry_join {
