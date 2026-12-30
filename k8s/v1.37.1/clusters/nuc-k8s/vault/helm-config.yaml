@@ -940,7 +940,7 @@ server:
         }
         tls_cert_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/tls.crt"
         tls_key_file  = "/vault/userconfig/vault-tls/vault-local-certificate-secret/tls.key"
-        tls_client_ca_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/ca.crt"
+        # tls_client_ca_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/ca.crt"
       }
       storage "file" {
         path = "/vault/data"
@@ -1023,7 +1023,7 @@ server:
           tls_disable = 0
           tls_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
           tls_key_file  = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
-          tls_client_ca_file = "/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt"
+          # tls_client_ca_file = "/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt"
           address = "[::]:8200"
           cluster_address = "[::]:8201"
           # Enable unauthenticated metrics access (necessary for Prometheus Operator)
@@ -1041,14 +1041,14 @@ server:
           # autopilot_redundancy_zone = "VAULT_REDUNDANCY_ZONE"
           retry_join {
             leader_api_addr = "https://vault-nuc-k8s-0.vault-nuc-k8s-internal:8200"
-            leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt"
+            # leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt"
             leader_client_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
             leader_client_key_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
           }
 
           retry_join {
             leader_api_addr = "https://vault-nuc-k8s-1.vault-nuc-k8s-internal:8200"
-            leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt"
+            # leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt"
             leader_client_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
             leader_client_key_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
           }
