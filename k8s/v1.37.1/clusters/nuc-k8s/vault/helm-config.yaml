@@ -396,7 +396,7 @@ server:
     volumes:
     - name: vault-tls
       secret:
-        secretName: vault-certificate-secret # Must match serviceCA.secretName above
+        secretName: vault-local-certificate-secret # Must match serviceCA.secretName above
 #    - name: service-ca-bundle
 #      configMap:
 #       name: service-ca-bundle  # Must match serviceCA.configMapName above
