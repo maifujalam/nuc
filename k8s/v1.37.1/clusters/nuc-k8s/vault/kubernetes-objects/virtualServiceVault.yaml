@@ -7,7 +7,7 @@ spec:
   hosts:
     - vault.maifuj.com
   gateways:
-    - istio-ingress/vault-gateway-tls-passthrough
+    - istio-system/vault-gateway-tls-passthrough
   tls:
     - match:
         - port: 443
@@ -17,7 +17,7 @@ spec:
         - destination:
             host: vault-nuc-k8s-active.vault.svc.cluster.local
             port:
-              number: 8201
+              number: 8200
 ---
 apiVersion: networking.istio.io/v1
 kind: VirtualService
@@ -32,4 +32,4 @@ spec:
         - destination:
             host: vault-nuc-k8s-active.vault.svc.cluster.local
             port:
-              number: 8201
+              number: 8200

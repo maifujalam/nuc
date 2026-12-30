@@ -10,8 +10,9 @@ spec:
     - port:
         number: 443
         name: vault-tls-passthrough
-        protocol: TLS
+        protocol: HTTPS
       hosts:
         - vault.maifuj.com
       tls:
-        mode: PASSTHROUGH
+        mode: SIMPLE
+        credentialName: letsencrypt-prod-cluster-issuer       # <-- check your
