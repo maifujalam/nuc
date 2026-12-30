@@ -17,7 +17,7 @@ spec:
         - destination:
             host: vault-nuc-k8s-active.vault.svc.cluster.local
             port:
-              number: 8200
+              number: 8201
 ---
 apiVersion: networking.istio.io/v1
 kind: VirtualService
@@ -32,4 +32,4 @@ spec:
         - destination:
             host: vault-nuc-k8s-active.vault.svc.cluster.local
             port:
-              number: 8200
+              number: 8201
