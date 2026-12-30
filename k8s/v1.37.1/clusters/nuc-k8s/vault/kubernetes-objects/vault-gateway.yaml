@@ -15,3 +15,21 @@ spec:
         - vault.maifuj.com
       tls:
         mode: PASSTHROUGH
+---
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: vault-local-gateway
+  namespace: istio-system
+spec:
+  selector:
+    istio: ingress-local-nuc-k8s
+  servers:
+    - port:
+        number: 443
+        name: https
+        protocol: TLS
+      hosts:
+        - vault.nuc.com
+      tls:
+        mode: PASSTHROUGH
