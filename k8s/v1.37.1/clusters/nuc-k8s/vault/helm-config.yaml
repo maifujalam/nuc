@@ -394,9 +394,9 @@ server:
   #
    # Step 1: Mount the service-ca resources as volumes
     volumes:
-    - name: vault-tls
-      secret:
-        secretName: vault-local-certificate-secret # Must match serviceCA.secretName above
+     - name: vault-tls
+       secret:
+         secretName: vault-local-certificate-secret # Must match serviceCA.secretName above
 #    - name: service-ca-bundle
 #      configMap:
 #       name: service-ca-bundle  # Must match serviceCA.configMapName above
