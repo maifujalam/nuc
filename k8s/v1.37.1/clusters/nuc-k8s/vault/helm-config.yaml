@@ -393,18 +393,18 @@ server:
   # IMPORTANT: Configure server.volumes, server.volumeMounts, AND server config to use service-ca
   #
    # Step 1: Mount the service-ca resources as volumes
-    volumes:
-      - name: vault-tls
-        secret:
-          secretName: vault-local-certificate-secret # Must match serviceCA.secretName above
+#    volumes:
+#      - name: vault-tls
+#        secret:
+#          secretName: vault-local-certificate-secret # Must match serviceCA.secretName above
 #    - name: service-ca-bundle
 #      configMap:
 #       name: service-ca-bundle  # Must match serviceCA.configMapName above
 
-    volumeMounts:
-      - name: vault-tls
-        mountPath: /vault/userconfig/vault-tls
-        readOnly: true
+#    volumeMounts:
+#      - name: vault-tls
+#        mountPath: /vault/userconfig/vault-tls
+#        readOnly: true
 #     - name: service-ca-bundle
 #       mountPath: /vault/userconfig/service-ca-bundle
 #       readOnly: true
@@ -674,7 +674,7 @@ server:
   # an array of objects, examples are shown below.
   extraVolumes:
    - type: secret # (or "configMap")
-     name: vault-local-certificate-secret
+     name: vault-certificate-secret
      path:  /vault/userconfig/vault-tls
 
   # volumes is a list of volumes made available to all containers. These are rendered
@@ -1021,9 +1021,9 @@ server:
 
         listener "tcp" {
           tls_disable = 0
-          tls_cert_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/tls.crt"
-          tls_key_file  = "/vault/userconfig/vault-tls/vault-local-certificate-secret/tls.key"
-          tls_client_ca_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/ca.crt"
+          tls_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
+          tls_key_file  = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
+          tls_client_ca_file = "/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt"
           address = "[::]:8200"
           cluster_address = "[::]:8201"
           # Enable unauthenticated metrics access (necessary for Prometheus Operator)
@@ -1041,16 +1041,16 @@ server:
           # autopilot_redundancy_zone = "VAULT_REDUNDANCY_ZONE"
           retry_join {
             leader_api_addr = "https://vault-nuc-k8s-0.vault-nuc-k8s-internal:8200"
-            leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/ca.crt"
-            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/tls.crt"
-            leader_client_key_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/tls.key"
+            leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt"
+            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
+            leader_client_key_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
           }
 
           retry_join {
             leader_api_addr = "https://vault-nuc-k8s-1.vault-nuc-k8s-internal:8200"
-            leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/ca.crt"
-            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/tls.crt"
-            leader_client_key_file = "/vault/userconfig/vault-tls/vault-local-certificate-secret/tls.key"
+            leader_ca_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt"
+            leader_client_cert_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.crt"
+            leader_client_key_file = "/vault/userconfig/vault-tls/vault-certificate-secret/tls.key"
           }
         }
 
