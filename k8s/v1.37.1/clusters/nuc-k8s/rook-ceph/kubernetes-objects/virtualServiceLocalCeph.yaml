@@ -1,15 +1,14 @@
 apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
-  name: rook-ceph-virtual-service
+  name: rook-ceph-local-virtual-service
   namespace: rook-ceph
 spec:
-  hosts: ["ceph.maifuj.com"]
-  gateways: ["istio-system/gateway-https"]
+  hosts: ["ceph.nuc.com"]
+  gateways: ["istio-system/gateway-https-nuc"]
   http:
     - route:
         - destination:
             host: rook-ceph-mgr-dashboard
             port:
               number: 7000
-

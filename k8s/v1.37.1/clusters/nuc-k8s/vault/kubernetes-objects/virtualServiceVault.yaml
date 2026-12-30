@@ -8,8 +8,12 @@ spec:
     - vault.maifuj.com
   gateways:
     - istio-system/vault-gateway
-  http:
-    - route:
+  tls:
+    - match:
+        - port: 443
+          sniHosts:
+            - vault.maifuj.com
+      route:
         - destination:
             host: vault-nuc-k8s-active.vault.svc.cluster.local
             port:
@@ -22,9 +26,13 @@ metadata:
   namespace: vault
 spec:
   hosts: ["vault.nuc.com"]
-  gateways: ["istio-system/nuc-gateway-https"]
-  http:
-    - route:
+  gateways: ["istio-system/gateway-https-nuc"]
+  tls:
+    - match:
+        - port: 443
+          sniHosts:
+            - vault.nuc.com
+      route:
         - destination:
             host: vault-nuc-k8s-active.vault.svc.cluster.local
             port:

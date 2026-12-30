@@ -1,11 +1,11 @@
 apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
-  name: argocd-local-virtual-service
+  name: argocd-virtual-service-local
   namespace: argo-cd
 spec:
   hosts: ["argocd.nuc.com"]
-  gateways: ["istio-system/nuc-gateway-https"]
+  gateways: ["istio-system/gateway-https-nuc"]
   http:
     - route:
         - destination:

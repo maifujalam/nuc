@@ -5,19 +5,19 @@ metadata:
   namespace: istio-system
 spec:
   selector:
-    istio: ingress-nuc-k8s
+    istio: ingress-local-nuc-k8s
   servers:
     - port:
-        number: 8443
+        number: 443
         name: https
         protocol: HTTPS
       hosts:
         - "*.nuc.com"
       tls:
         mode: SIMPLE
-        credentialName: wildcard-certificate-secret
+        credentialName: nuc-certificate-secret
     - port:
-        number: 8080
+        number: 80
         name: http
         protocol: HTTP
       hosts:
