@@ -9,11 +9,11 @@ spec:
   gateways:
     - istio-system/vault-gateway
   http:
-  - route:
-      - destination:
-          host: vault-nuc-k8s-active.vault.svc.cluster.local
-          port:
-            number: 8200
+    - route:
+        - destination:
+            host: vault-nuc-k8s-active.vault.svc.cluster.local
+            port:
+              number: 8200
 ---
 apiVersion: networking.istio.io/v1
 kind: VirtualService
