@@ -2,33 +2,33 @@
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
 metadata:
-  name: selfsigned-issuer
+  name: selfsigned-ca-issuer
 spec:
   selfSigned: {}
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: pvt-root-ca
+  name: selfsigned-root-ca
   # Create CA root secret in `cert-manager` namespace instead of `sandbox` namespace.
   namespace: cert-manager
 spec:
   isCA: true
-  commonName: pvt-root-ca
-  secretName: pvt-root-ca-secret
+  commonName: selfsigned-root-ca
+  secretName: selfsigned-root-ca-secret
   privateKey:
     algorithm: ECDSA
     size: 256
   issuerRef:
-    name: selfsigned-issuer
+    name: selfsigned-ca-issuer
     kind: ClusterIssuer
     group: cert-manager.io
 ---
-#apiVersion: cert-manager.io/v1
-#kind: ClusterIssuer
-#metadata:
-#  name: my-ca-issuer
-#spec:
-#  ca:
-#    # `ClusterIssuer` resource is not namespaced, so `secretName` is assumed to reference secret in `cert-manager` namespace.
-#    secretName: pvt-root-ca-secret
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: pvt-issuer
+spec:
+  ca:
+    # `ClusterIssuer` resource is not namespaced, so `secretName` is assumed to reference secret in `cert-manager` namespace.
+    secretName: selfsigned-root-ca-secret

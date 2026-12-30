@@ -9,7 +9,7 @@ spec:
     - "*.nuc.com"
     - "nuc.com"
   issuerRef:
-    name: selfsigned-issuer       # <-- check your actual ClusterIssuer name
+    name: pvt-issuer       # <-- check your actual ClusterIssuer name
     kind: ClusterIssuer
   privateKey:
     rotationPolicy: Always
