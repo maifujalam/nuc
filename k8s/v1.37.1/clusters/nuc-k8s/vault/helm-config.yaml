@@ -674,7 +674,7 @@ server:
   # an array of objects, examples are shown below.
   extraVolumes:
    - type: secret # (or "configMap")
-     name: vault-certificate-secret
+     name: vault-local-certificate-secret
      path:  /vault/userconfig/vault-tls
 
   # volumes is a list of volumes made available to all containers. These are rendered
