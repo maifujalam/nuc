@@ -1,0 +1,44 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: vault-local-certificate
+  namespace: vault
+spec:
+  secretName: vault-local-certificate-secret
+  commonName: vault-nuc-k8s-active.vault.svc.cluster.local
+  usages:
+    - server auth
+    - client auth
+  dnsNames:
+    # External / ingress / Pi-hole DNS
+    - vault.nuc.com
+    - vault.maifuj.com
+    # Short names (same-namespace / search-domain resolution)
+    - vault-nuc-k8s
+    - vault-nuc-k8s-active
+    - vault-nuc-k8s-internal
+    - vault-nuc-k8s-standby
+    # StatefulSet headless pod FQDNs (vault namespace)
+    - vault-nuc-k8s-0.vault-nuc-k8s-internal.vault.svc.cluster.local
+    - vault-nuc-k8s-1.vault-nuc-k8s-internal.vault.svc.cluster.local
+    - vault-nuc-k8s-2.vault-nuc-k8s-internal.vault.svc.cluster.local
+    # Service FQDNs (vault namespace)
+    - vault-nuc-k8s.vault.svc.cluster.local
+    - vault-nuc-k8s-active.vault.svc.cluster.local
+    - vault-nuc-k8s-internal.vault.svc.cluster.local
+    - vault-nuc-k8s-standby.vault.svc.cluster.local
+    # Keep if your Vault Helm release actually created these in cluster.local
+    - vault-nuc-k8s-0.vault-nuc-k8s-internal
+    - vault-nuc-k8s-1.vault-nuc-k8s-internal
+    - vault-nuc-k8s-2.vault-nuc-k8s-internal
+    - vault-nuc-k8s-0.vault-nuc-k8s-internal.svc.cluster.local
+    - vault-nuc-k8s-active.vault.svc.cluster.local.svc.cluster.local # remove if unused
+  ipAddresses:
+    - 127.0.0.1
+  issuerRef:
+    name: kubernetes-cert-issuer # <-- confirm exact ClusterIssuer name
+    kind: ClusterIssuer
+  privateKey:
+    algorithm: RSA # or ECDSA if your CA/clients support it
+    size: 2048
+    rotationPolicy: Always
