@@ -60,7 +60,7 @@ _internal_defaults_do_not_set:
       protocol: TCP
       targetPort: 8443
     annotations:
-      external-dns.kubernetes.io/hostname: istio-ingress-local.nuc.com, argocd.nuc.com, vault.nuc.com
+      external-dns.kubernetes.io/hostname: istio-ingress-local.nuc.com, argocd.nuc.com, vault.nuc.com, grafana.nuc.com, prometheus.nuc.com, loki.nuc.com, tempo.nuc.com, jaeger.nuc.com, kiali.nuc.com, alertmanager.nuc.com, thanos.nuc.com
     loadBalancerIP: ""
     loadBalancerSourceRanges: []
     externalTrafficPolicy: ""
