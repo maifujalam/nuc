@@ -1,5 +1,5 @@
 expose:
-  type: auto
+  type: none
   tls:
     enabled: false
     # The source of the tls certificate. Set as "auto", "secret"
@@ -42,7 +42,7 @@ persistence:
       storageClass: ""
       subPath: ""
       accessMode: ReadWriteOnce
-      size: 3Gi
+      size: 5Gi
       annotations: {}
     jobservice:
       jobLog:
