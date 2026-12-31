@@ -18,7 +18,7 @@ metadata:
   name: grafana-local-virtual-service
   namespace: grafana
 spec:
-  hosts: ["grafana.maifuj.com"]
+  hosts: ["grafana.nuc.com"]
   gateways: ["istio-system/gateway-https-nuc"]
   http:
     - route:
