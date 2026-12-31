@@ -10,11 +10,13 @@ controller:
     registry: "docker.io"
     repository: "jenkins/jenkins"
     tag:
-    tagLabel: jdk21
+    tagLabel: jdk25
     pullPolicy: "IfNotPresent"
   installPlugins:
-    - kubernetes:4467.vf26561292824
+    - kubernetes:4568.v451eb_61b_83ea_
     - workflow-aggregator:608.v67378e9d3db_1
+    - git:5.11.1
+    - configuration-as-code:2166.v72b_0b_61a_8482
   additionalExistingSecrets:
     - name: git-secret
       keyName: GIT_USER

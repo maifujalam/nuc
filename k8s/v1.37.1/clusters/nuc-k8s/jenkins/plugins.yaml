@@ -5,7 +5,5 @@ controller:
   - job-dsl:3775.vcb_e6f48888f3
   - hashicorp-vault-plugin:384.vda_86ec66c537
   - pipeline-stage-view:2.41
-  - configuration-as-code:2166.v72b_0b_61a_8482
-  - git:5.11.1
   - envinject:2.941.v351a_20c0a_3ca_
   - kubernetes-cli:1.375.v8001982544ba

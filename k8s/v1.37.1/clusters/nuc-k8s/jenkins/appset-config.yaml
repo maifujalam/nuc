@@ -1,4 +1,4 @@
 ---
 namespace: jenkins
 chart_name: jenkins
-chart_version: 5.18.0
+chart_version: 5.19.0
