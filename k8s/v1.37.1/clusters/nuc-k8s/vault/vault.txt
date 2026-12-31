@@ -36,8 +36,14 @@ Pre-requities:-
 
 5. To unseal vault follow below steps:
   a. exec in pod.
-  b. export VAULT_ADDR="https://vault-nuc-k8s.vault.svc.cluster.local:8200"
-     export VAULT_CACERT=/vault/userconfig/vault-tls/vault-local-certificate-secret/ca.crt
+  b.
+  For END to EEND TLS:
+  export VAULT_ADDR="https://vault.maifuj.com"
+
+  For Internal TLS:
+  export VAULT_ADDR="https://vault-nuc-k8s.vault.svc.cluster.local:8200"
+  export VAULT_CACERT=/vault/userconfig/vault-tls/vault-certificate-secret/ca.crt
+
 
 
     [ do not use above variable export,as vault run in localhost]

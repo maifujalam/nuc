@@ -21,10 +21,16 @@ path "secrets/*" {
 EOF
 7. Create a role for the kubernetes all service account in all namespaces to access the secret folder: 
 
+    vault write auth/kubernetes/config \
+    kubernetes_host="https://${KUBERNETES_SERVICE_HOST}:${KUBERNETES_SERVICE_PORT}" \
+    kubernetes_ca_cert=@/var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+
     vault write auth/kubernetes/role/vault-readonly \
     bound_service_account_names='*' \
     bound_service_account_namespaces='*' \
     policies=read-only
+
+8. Verify kubernetes auth config: vault read auth/kubernetes/config
 
 Validate:
 1. vault kv put secrets/demosecret/aws AWS_SECRET_ACCESS_KEY=dummy-secret-1111
