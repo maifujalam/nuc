@@ -15,10 +15,10 @@ spec:
 apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
-  name: jenkins-virtual-service
+  name: jenkins-virtual-service-local
   namespace: jenkins
 spec:
-  hosts: ["jenkins.maifuj.com"]
+  hosts: ["jenkins.nuc.com"]
   gateways: ["istio-system/gateway-https-nuc"]
   http:
     - route:
