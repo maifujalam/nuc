@@ -176,7 +176,7 @@ persistence:
       storageClass: ""
       subPath: ""
       accessMode: ReadWriteOnce
-      size: 1Gi
+      size: 4Gi
       annotations: {}
     # If external Redis is used, the following settings for Redis will
     # be ignored
