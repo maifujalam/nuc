@@ -1,0 +1,27 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: grafana-virtual-service
+  namespace: grafana
+spec:
+  hosts: ["grafana.maifuj.com"]
+  gateways: ["istio-system/gateway-https"]
+  http:
+    - route:
+        - destination:
+            host: grafana-service.grafana.svc.cluster.local
+            port: {number: 3000}
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: grafana-local-virtual-service
+  namespace: grafana
+spec:
+  hosts: ["grafana.maifuj.com"]
+  gateways: ["istio-system/gateway-https-nuc"]
+  http:
+    - route:
+        - destination:
+            host: grafana-service.grafana.svc.cluster.local
+            port: {number: 3000}
