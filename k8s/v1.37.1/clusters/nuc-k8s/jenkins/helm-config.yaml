@@ -21,7 +21,7 @@ controller:
     - name: git-secret
       keyName: GIT_TOKEN
     - name: kubeconfig-secret
-      keyName: KUBECONFIG
+      keyName: KUBE_CONFIG
   JCasC:
     defaultConfig: true
 #  nodeSelector:
