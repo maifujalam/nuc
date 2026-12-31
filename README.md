@@ -49,7 +49,8 @@ network:
    - Hashicorp vault
    - Grafana
    - VM (Fix metrics etcd,kube-controller,kube-scheduler)
-   - 
+   - blackbox-exporter
+   - jenkins
   
 Get the route details:
 ip route get 10.8.0.1
