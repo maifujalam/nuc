@@ -1,0 +1,101 @@
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: vmagent-virtual-service
+  namespace: vm
+spec:
+  hosts:
+    - vmagent.maifuj.com
+  gateways:
+    - istio-system/gateway-https
+  http:
+    - route:
+        - destination:
+            host: vmagent-vm-nuc-k8s-victoria-metrics-k8s-stack.vm.svc.cluster.local
+            port:
+              number: 8429
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: vmagent-local-virtual-service
+  namespace: vm
+spec:
+  hosts:
+    - vmagent.nuc.com
+  gateways:
+    - istio-system/gateway-https-nuc
+  http:
+    - route:
+        - destination:
+            host: vmagent-vm-nuc-k8s-victoria-metrics-k8s-stack.vm.svc.cluster.local
+            port:
+              number: 8429
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: vmalert-virtual-service
+  namespace: vm
+spec:
+  hosts:
+    - vmalert.maifuj.com
+  gateways:
+    - istio-system/gateway-https
+  http:
+    - route:
+        - destination:
+            host: vmalert-vm-nuc-k8s-victoria-metrics-k8s-stack.vm.svc.cluster.local
+            port:
+              number: 8080
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: vmalert-local-virtual-service
+  namespace: vm
+spec:
+  hosts:
+    - vmalert.nuc.com
+  gateways:
+    - istio-system/gateway-https-nuc
+  http:
+    - route:
+        - destination:
+            host: vmalert-vm-nuc-k8s-victoria-metrics-k8s-stack.vm.svc.cluster.local
+            port:
+              number: 8080
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: alertmanager-virtual-service
+  namespace: vm
+spec:
+  hosts:
+    - alertmanager.maifuj.com
+  gateways:
+    - istio-system/gateway-https
+  http:
+    - route:
+        - destination:
+            host: vmalertmanager-vm-nuc-k8s-victoria-metrics-k8s-stack.vm.svc.cluster.local
+            port:
+              number: 9093
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: alertmanager-local-virtual-service
+  namespace: vm
+spec:
+  hosts:
+    - alertmanager.nuc.com
+  gateways:
+    - istio-system/gateway-https-nuc
+  http:
+    - route:
+        - destination:
+            host: alertmanager-vm-nuc-k8s-victoria-metrics-k8s-stack.vm.svc.cluster.local
+            port:
+              number: 8428
